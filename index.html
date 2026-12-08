@@ -64,15 +64,15 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #petals.on{opacity:1}
 .fade-b{position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(180deg,rgba(255,250,236,0),#fff9ec 96%);pointer-events:none}
 
-.names{position:absolute;left:0;right:0;top:calc(27% + env(safe-area-inset-top));text-align:center;pointer-events:none}
+.names{position:absolute;left:0;right:0;top:calc(26% + env(safe-area-inset-top));text-align:center;pointer-events:none}
 .names .n{opacity:0;transform:translateY(18px);transition:opacity 1.2s ease var(--d),transform 1.2s ease var(--d)}
 .names.on .n{opacity:1;transform:none}
 .names small{display:block;font:600 12px/1 var(--sans);letter-spacing:.44em;text-transform:uppercase;padding-left:.44em;color:#8a5f10}
 .names .ln{display:block;width:70px;height:1px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
-.names h1{font:italic 700 clamp(48px,15.5vw,74px)/1 var(--disp);letter-spacing:-.01em}
+.names h1{font:italic 700 clamp(32px,9.6vw,48px)/1.06 var(--disp);letter-spacing:-.01em}
 .names h1 span{display:block}
-.names h1 .amp{font-size:.46em;line-height:1.5;color:var(--gold2);-webkit-text-fill-color:currentColor}
-.names .dt{margin-top:26px;font:500 13px/1.6 var(--sans);letter-spacing:.3em;text-transform:uppercase;padding-left:.3em;color:#5a4515}
+.names h1 .amp{font-size:.5em;line-height:1.5;color:var(--gold2);-webkit-text-fill-color:currentColor}
+.names .dt{margin-top:22px;font:500 13px/1.6 var(--sans);letter-spacing:.3em;text-transform:uppercase;padding-left:.3em;color:#5a4515}
 .names .dt b{display:block;font-weight:600;color:#8a5f10;letter-spacing:.34em}
 .cue{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;font:500 11px/1 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:#8a5f10;opacity:0;transition:opacity 1s;pointer-events:none;z-index:5;padding-left:.38em}
 .cue.on{opacity:1}
@@ -113,7 +113,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .orn{display:block;width:90px;height:14px;margin:26px auto 0}
 .fam{margin-top:26px;display:grid;gap:6px}
 .fam .nm{font:italic 700 clamp(26px,7.6vw,34px)/1.12 var(--disp);color:var(--dark)}
-.fam .rl{font:400 14px/1.55 var(--sans);color:var(--ink);max-width:300px;margin:0 auto}
+.fam .rl{font:400 14px/1.55 var(--sans);color:var(--ink);max-width:320px;margin:0 auto}
 .fam .amp{font:italic 600 34px/1 var(--disp);color:var(--gold2);margin:14px 0 10px}
 
 /* envelope reveal */
@@ -246,7 +246,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   <div class="names" id="names">
     <small class="n" style="--d:.1s">The Walima of</small>
     <span class="ln n" style="--d:.5s"></span>
-    <h1 class="gt"><span class="n" style="--d:.8s">Shayan</span><span class="amp n" style="--d:1.2s">&amp;</span><span class="n" style="--d:1.5s">Muqaddas</span></h1>
+    <h1 class="gt"><span class="n" style="--d:.8s">Shayan Raza<br>Bachiani</span><span class="amp n" style="--d:1.2s">&amp;</span><span class="n" style="--d:1.5s">Syeda Muqaddas<br>Zehra Kazmi</span></h1>
     <div class="dt n" style="--d:2.1s"><b data-b="weekday">Monday</b><span data-b="dmy">18 · 01 · 2027</span></div>
   </div>
   <div class="cue" id="cue">Scroll<i></i></div>
@@ -320,14 +320,14 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   <div class="rv">
     <div class="bism" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
     <div class="eyebrow">With the blessings of Allah</div>
-    <p class="lead">Waseem Hassan Bachiani &amp; family joyfully invite you to bless the newly married couple at their Walima reception.</p>
+    <p class="lead">Ashraf Ali Bachiani &amp; family joyfully invite you to bless the newly married couple at their Walima reception.</p>
     <svg class="orn" viewBox="0 0 90 14" aria-hidden="true"><path d="M0 7H34M56 7H90" stroke="#d9b45a" stroke-width="1"/><path d="M45 1L50 7L45 13L40 7Z" fill="#c99a3c"/></svg>
     <div class="fam">
       <div class="nm">Shayan Raza Bachiani</div>
-      <div class="rl">son of<br>Waseem Hassan Bachiani</div>
+      <div class="rl">s/o Mr. &amp; Mrs. Waseem Hassan Bachiani</div>
       <div class="amp">&amp;</div>
       <div class="nm">Syeda Muqaddas Zehra Kazmi</div>
-      <div class="rl">daughter of<br>Mr. &amp; Mrs. Syed Asim Hussain Kazmi</div>
+      <div class="rl">d/o Mr. &amp; Mrs. Syed Asim Hussain Kazmi</div>
     </div>
   </div>
 </section>
@@ -423,8 +423,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
     <div class="eyebrow">Kindly let us know</div>
     <h2>Your presence will be our greatest joy.</h2>
     <a class="go" id="rsvpBtn" href="#" target="_blank" rel="noopener">RSVP on WhatsApp</a>
-    <div class="call">or call <a id="callBtn" href="tel:+923347861103">0334-7861103</a></div>
-    <div class="love">With love · Waseem &amp; Family</div>
+    <div class="call">or call <a id="callBtn" href="tel:+923009267632">0300 9267632</a></div>
+    <div class="love">With love · Ashraf Ali Bachiani &amp; Family</div>
   </div>
 </section>
 <div class="foot">Shayan &amp; Muqaddas · Walima · <span data-b="dateLong">18 January 2027</span></div>
@@ -433,8 +433,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 <script>
 /* ============ CONFIG — details yahan badlein ============ */
 var CONFIG = {
-  whatsapp: "923347861103",           // RSVP number (country code ke saath, bina + ya 0 ke)
-  phoneShow: "0334-7861103",
+  whatsapp: "923009267632",           // RSVP number (country code ke saath, bina + ya 0 ke)
+  phoneShow: "0300 9267632",
   rsvpText: "Assalam o Alaikum, I will be attending the Walima of Shayan & Muqaddas.",
   venue: "Grand Palace Hall, Karachi",
   mapsQuery: "Grand Palace Hall Karachi",
