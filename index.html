@@ -442,7 +442,7 @@ var CONFIG = {
   // Event start: Karachi (UTC+5) 8:00 PM  =>  15:00 UTC.  Date badalni ho to yahan (month 0-based: Jan = 0)
   startUTC: Date.UTC(2027,0,18,15,0,0),
   endUTC:   Date.UTC(2027,0,18,18,0,0),
-  musicSrc: "music.mp3"               // asli audio file: iPhone silent mode mein bhi chalti hai. Apna mp3 dalna ho to isi naam se replace karein
+  musicSrc: ""                        // apna mp3 dalna ho to "music.mp3" likhein (file isi folder mein rakhein)
 };
 </script>
 <script>
@@ -568,7 +568,7 @@ var snd=$("snd"),audioOn=false,AC=null,master=null,musicTimer=null,htmlAudio=nul
 function startMusic(){
   if(audioOn)return;
   try{
-    if(CONFIG.musicSrc){htmlAudio=htmlAudio||new Audio(CONFIG.musicSrc);htmlAudio.loop=true;htmlAudio.preload="auto";htmlAudio.volume=.8;audioOn=true;var pr=htmlAudio.play();if(pr&&pr.catch)pr.catch(function(){audioOn=false;CONFIG.musicSrc="";startMusic()});return}
+    if(CONFIG.musicSrc){htmlAudio=htmlAudio||new Audio(CONFIG.musicSrc);htmlAudio.loop=true;htmlAudio.volume=.7;var pr=htmlAudio.play();if(pr&&pr.catch)pr.catch(function(){});audioOn=true;return}
     var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
     AC=AC||new C();if(AC.state==="suspended")AC.resume();
     master=master||AC.createGain();master.gain.value=0;master.connect(AC.destination);
@@ -594,7 +594,7 @@ function stopMusic(){
   try{if(htmlAudio)htmlAudio.pause();if(master&&AC)master.gain.setTargetAtTime(0,AC.currentTime,.3);if(musicTimer){clearInterval(musicTimer);musicTimer=null}}catch(e){}
 }
 snd.addEventListener("click",function(){if(audioOn){stopMusic();snd.classList.add("off")}else{startMusic();snd.classList.remove("off")}});
-document.addEventListener("visibilitychange",function(){try{if(document.hidden){if(AC&&audioOn)AC.suspend();if(htmlAudio&&audioOn)htmlAudio.pause()}else{if(AC&&audioOn)AC.resume();if(htmlAudio&&audioOn){var q=htmlAudio.play();if(q&&q.catch)q.catch(function(){})}}}catch(e){}});
+document.addEventListener("visibilitychange",function(){try{if(document.hidden&&AC&&audioOn)AC.suspend();else if(AC&&audioOn)AC.resume()}catch(e){}});
 
 /* ---------- intro: door opens -> names ---------- */
 var introDone=false,introStarted=false;
