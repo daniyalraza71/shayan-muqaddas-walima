@@ -26,8 +26,8 @@
 @font-face{font-family:"Jost";font-style:normal;font-weight:600;font-display:swap;src:url(./jost-latin-600-normal.woff2) format("woff2")}
 
 :root{
-  --gold:#b8892a; --gold2:#d9b45a; --goldL:#f3e1a8; --ivory:#fffdf7; --cream:#f8efd9;
-  --dark:#2a2012; --ink:#6b5a3a; --line:rgba(160,120,40,.4);
+  --gold:#a3741a; --gold2:#d2aa4c; --goldL:#f3e1a8; --ivory:#fffdf7; --cream:#f8efd9;
+  --dark:#2a2012; --ink:#5a4a2c; --line:rgba(160,120,40,.4);
   --disp:"Bodoni Moda","Playfair Display","Didot",Georgia,serif;
   --sans:"Jost","Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
 }
@@ -38,7 +38,7 @@ body.locked,html.locked{overflow:hidden;height:100%;touch-action:none}
 .col{width:100%;max-width:480px;margin:0 auto;position:relative}
 svg{display:block}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-.gt{background:linear-gradient(100deg,#8f6a1c 0%,#d9b45a 28%,#f4dd93 46%,#b8892a 64%,#e3c066 82%,#8f6a1c 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite}
+.gt{background:linear-gradient(100deg,#7a560f 0%,#b8892a 26%,#e0bb58 46%,#a3741a 64%,#cfa23f 82%,#7a560f 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite}
 @keyframes shine{0%{background-position:0 0}100%{background-position:-220% 0}}
 
 /* ---------- preloader ---------- */
@@ -67,21 +67,21 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .names{position:absolute;left:0;right:0;top:calc(27% + env(safe-area-inset-top));text-align:center;pointer-events:none}
 .names .n{opacity:0;transform:translateY(18px);transition:opacity 1.2s ease var(--d),transform 1.2s ease var(--d)}
 .names.on .n{opacity:1;transform:none}
-.names small{display:block;font:500 12px/1 var(--sans);letter-spacing:.44em;text-transform:uppercase;padding-left:.44em;color:var(--gold)}
+.names small{display:block;font:600 12px/1 var(--sans);letter-spacing:.44em;text-transform:uppercase;padding-left:.44em;color:#8a5f10}
 .names .ln{display:block;width:70px;height:1px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
 .names h1{font:italic 700 clamp(48px,15.5vw,74px)/1 var(--disp);letter-spacing:-.01em}
 .names h1 span{display:block}
 .names h1 .amp{font-size:.46em;line-height:1.5;color:var(--gold2);-webkit-text-fill-color:currentColor}
-.names .dt{margin-top:26px;font:500 13px/1.6 var(--sans);letter-spacing:.3em;text-transform:uppercase;padding-left:.3em;color:var(--ink)}
-.names .dt b{display:block;font-weight:600;color:var(--gold);letter-spacing:.34em}
-.cue{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;font:500 11px/1 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity 1s;pointer-events:none;z-index:5;padding-left:.38em}
+.names .dt{margin-top:26px;font:500 13px/1.6 var(--sans);letter-spacing:.3em;text-transform:uppercase;padding-left:.3em;color:#5a4515}
+.names .dt b{display:block;font-weight:600;color:#8a5f10;letter-spacing:.34em}
+.cue{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;font:500 11px/1 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:#8a5f10;opacity:0;transition:opacity 1s;pointer-events:none;z-index:5;padding-left:.38em}
 .cue.on{opacity:1}
 .cue i{display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:cue 1.6s ease-in-out infinite;transform-origin:top}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
 /* door layer */
 #door{position:absolute;inset:0;z-index:20;background:#fff8ea;overflow:hidden}
-#door .zoomer{position:absolute;inset:0;transform-origin:50% 65%;transition:transform 2.1s cubic-bezier(.6,0,.85,.45);will-change:transform}
+#door .zoomer{position:absolute;inset:0;transform-origin:50% 70%;transition:transform 2.1s cubic-bezier(.6,0,.85,.45);will-change:transform}
 #door.zoom .zoomer{transform:scale(4.6)}
 #door svg{width:100%;height:100%}
 .leaf{transition:transform 1.5s cubic-bezier(.5,.05,.2,1)}
@@ -90,14 +90,14 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #door.opening .leaf{transform:scaleX(.06)}
 #flash{position:absolute;inset:0;background:#fffdf3;opacity:0;z-index:25;pointer-events:none;transition:opacity .6s ease}
 #flash.on{opacity:1}
-.tap{position:absolute;left:0;right:0;bottom:calc(9% + env(safe-area-inset-bottom));z-index:30;text-align:center;transition:opacity .5s}
-.tap .lbl{display:block;font:600 11px/1 var(--sans);letter-spacing:.4em;text-transform:uppercase;color:#3f2c06;text-shadow:0 1px 6px rgba(255,244,200,.9);margin-bottom:14px;padding-left:.4em}
-.tap button{padding:16px 34px;border-radius:999px;background:linear-gradient(135deg,#c99a3c,#f0d78c 50%,#c99a3c);color:var(--dark);font:600 13px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;box-shadow:0 12px 28px rgba(120,84,10,.35);animation:pulse 2s ease-in-out infinite}
+.tap{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(4.5% + env(safe-area-inset-bottom));width:min(84%,330px);padding:20px 18px 22px;border-radius:22px;background:rgba(255,252,243,.95);box-shadow:0 0 0 1px rgba(163,116,26,.5),0 18px 40px rgba(90,60,5,.28);z-index:30;text-align:center;transition:opacity .5s}
+.tap .lbl{display:block;font:600 11px/1 var(--sans);letter-spacing:.4em;text-transform:uppercase;color:#6a4a0c;margin-bottom:14px;padding-left:.4em}
+.tap button{padding:16px 34px;border-radius:999px;background:#241a0a;color:#f6d97f;font:600 13px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;box-shadow:0 10px 22px rgba(36,26,10,.4);animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .tap.hide{opacity:0;pointer-events:none}
-.dtop{position:absolute;top:calc(4.5% + env(safe-area-inset-top));left:0;right:0;text-align:center;z-index:30;transition:opacity .5s}
-.dtop b{display:block;font:italic 700 27px/1.1 var(--disp)}
-.dtop span{display:block;margin-top:8px;font:500 11px/1 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:#8a6a24;padding-left:.38em}
+.dtop{position:absolute;top:calc(3.2% + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:92%;padding:10px 20px 12px;border-radius:16px;background:rgba(255,252,243,.82);box-shadow:0 0 0 1px rgba(163,116,26,.35);text-align:center;z-index:30;transition:opacity .5s}
+.dtop b{display:block;font:italic 700 25px/1.1 var(--disp)}
+.dtop span{display:block;margin-top:8px;font:500 11px/1 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:#6a4a0c;padding-left:.38em}
 .dtop.hide{opacity:0}
 #skip{position:absolute;left:0;right:0;margin:auto;width:max-content;bottom:calc(20px + env(safe-area-inset-bottom));z-index:40;font:500 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#7a5a1a;padding:12px 18px;opacity:0;pointer-events:none;transition:opacity .6s}
 #skip.on{opacity:.8;pointer-events:auto}
@@ -106,7 +106,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .sec{position:relative;padding:76px 26px;text-align:center}
 .rv{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease}
 .rv.in{opacity:1;transform:none}
-.eyebrow{font:500 11px/1.4 var(--sans);letter-spacing:.42em;text-transform:uppercase;padding-left:.42em;color:var(--gold)}
+.eyebrow{font:600 11px/1.4 var(--sans);letter-spacing:.42em;text-transform:uppercase;padding-left:.42em;color:#8a5f10}
 .h2{font:italic 700 clamp(34px,10.5vw,46px)/1.05 var(--disp);margin-top:12px;display:inline-block}
 .bism{font:400 30px/1.6 "Amiri","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;color:var(--gold);direction:rtl;margin-bottom:14px}
 .lead{font:400 16px/1.7 var(--sans);color:var(--ink);max-width:340px;margin:16px auto 0}
@@ -124,11 +124,11 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .env .back{inset:0;border-radius:6px;background:linear-gradient(180deg,#f3dfa6,#e8cc85);box-shadow:0 22px 40px rgba(120,84,10,.22)}
 .env .card{left:5%;right:5%;top:5%;height:94%;z-index:2;border-radius:6px;background:linear-gradient(180deg,#fffefb,#fff7e4);box-shadow:0 0 0 1px rgba(184,137,42,.55),0 10px 24px rgba(120,84,10,.18);transition:transform 1.3s cubic-bezier(.25,.8,.25,1) 1.15s;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:14px;text-align:center}
 .env .card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(184,137,42,.4);border-radius:3px;pointer-events:none}
-.card .c1{font:500 10px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold);padding-left:.34em;margin-top:6px}
+.card .c1{font:600 10px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:#8a5f10;padding-left:.34em;margin-top:6px}
 .card .c2{font:500 12px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--ink);padding-left:.3em;margin-top:12px}
 .card .c3{font:italic 700 66px/1 var(--disp);margin-top:6px}
 .card .c4{font:italic 600 22px/1.1 var(--disp);color:var(--dark);margin-top:2px}
-.card .c5{font:500 10px/1 var(--sans);letter-spacing:.4em;text-transform:uppercase;color:var(--gold);padding-left:.4em;margin-top:12px}
+.card .c5{font:600 10px/1 var(--sans);letter-spacing:.4em;text-transform:uppercase;color:#8a5f10;padding-left:.4em;margin-top:12px}
 .env .front{inset:0;z-index:3;pointer-events:none}
 .env .front svg{width:100%;height:100%}
 .env .flap{left:0;right:0;top:0;height:56%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.5,.05,.25,1) .4s,z-index 0s linear .8s}
@@ -182,7 +182,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
 /* rsvp */
 .rsvp{padding:96px 24px 70px;background:linear-gradient(165deg,#f6e7b6 0%,#e6c46d 55%,#c99a3c 100%);margin-top:30px;text-align:center}
-.rsvp .eyebrow{color:#5a4210}
+.rsvp .eyebrow{color:#3f2c06}
 .rsvp h2{font:italic 700 clamp(38px,11.5vw,52px)/1.08 var(--disp);color:#2a2012;margin:18px 0 34px}
 .rsvp .go{display:inline-block;padding:22px 34px;border-radius:999px;background:#241a0a;color:#f3d57e;font:600 14px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;box-shadow:0 14px 30px rgba(36,26,10,.4)}
 .rsvp .call{margin-top:22px;font:500 14px/1.6 var(--sans);letter-spacing:.1em;color:#3a2a0a}
@@ -194,6 +194,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   .rv{transition:none;opacity:1;transform:none}
   .gt,.tap button,.cue i,.seal{animation:none}
 }
+@media (max-height:700px){.dtop{top:2%;padding:7px 16px 9px}.dtop b{font-size:21px}.dtop span{margin-top:5px}.tap{padding:14px 14px 16px;bottom:3%}.tap .lbl{margin-bottom:10px}}
 @media (min-width:600px){
   body{background:linear-gradient(180deg,#fffdf7,#f6e9c8)}
   .col{box-shadow:0 0 60px rgba(120,84,10,.16);background:#fffdf7}
@@ -253,16 +254,16 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   <!-- closed door -->
   <div id="door">
     <div class="zoomer">
-      <svg id="doorsvg" viewBox="0 -100 400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <svg id="doorsvg" viewBox="0 -160 400 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
-          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#f8ecd0"/></linearGradient>
-          <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6"/><stop offset=".55" stop-color="#ffefb8"/><stop offset="1" stop-color="#f6d98a"/></linearGradient>
-          <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b98a2e"/><stop offset=".45" stop-color="#f1d98f"/><stop offset=".6" stop-color="#e3c066"/><stop offset="1" stop-color="#b3842a"/></linearGradient>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset=".5" stop-color="#f9efd6"/><stop offset="1" stop-color="#ecd6a0"/></linearGradient><radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#e9d19a" stop-opacity="0"/><stop offset="1" stop-color="#d9b866" stop-opacity=".55"/></radialGradient>
+          <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf0"/><stop offset=".55" stop-color="#fff0b8"/><stop offset="1" stop-color="#f3cf70"/></linearGradient>
+          <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d560e"/><stop offset=".42" stop-color="#d9b04a"/><stop offset=".56" stop-color="#f0d27a"/><stop offset="1" stop-color="#7a5410"/></linearGradient>
           <linearGradient id="dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ead9ae"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#e6d3a4"/></linearGradient>
           <radialGradient id="warm" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#ffeaa6" stop-opacity="0"/></radialGradient>
           <clipPath id="archClip"><path d="M110 720V440C110 350 168 306 200 252C232 306 290 350 290 440V720Z"/></clipPath>
         </defs>
-        <rect x="0" y="-100" width="400" height="900" fill="url(#wall)"/>
+        <rect x="0" y="-160" width="400" height="960" fill="url(#wall)"/><rect x="0" y="-160" width="400" height="960" fill="url(#vig)"/>
         <g id="wallpat" fill="none" stroke="#e7d3a0" stroke-width="1" opacity=".75"></g>
         <g>
           <rect x="132" y="168" width="136" height="56" fill="#fffaf0" stroke="#e1c98a" stroke-width="1"/>
@@ -276,8 +277,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
           <circle cx="96" cy="176" r="3.5" fill="#c99a3c"/><circle cx="304" cy="176" r="3.5" fill="#c99a3c"/>
           <path d="M120 232h160v22H120z" fill="#fffaf0" stroke="#d9b45a" stroke-width="1"/>
         </g>
-        <path d="M96 744V440C96 342 160 296 200 236C240 296 304 342 304 440V744Z" fill="#fff9ea" stroke="#c99a3c" stroke-width="2.6"/>
-        <path d="M104 744V440C104 348 164 302 200 246C236 302 296 348 296 440V744Z" fill="none" stroke="#e3c066" stroke-width="1.2"/>
+        <path d="M96 744V440C96 342 160 296 200 236C240 296 304 342 304 440V744Z" fill="#fff6e0" stroke="#a3741a" stroke-width="3.4"/>
+        <path d="M104 744V440C104 348 164 302 200 246C236 302 296 348 296 440V744Z" fill="none" stroke="#c99a3c" stroke-width="1.4"/>
         <path d="M110 720V440C110 350 168 306 200 252C232 306 290 350 290 440V720Z" fill="url(#inner)"/>
         <rect x="110" y="250" width="180" height="470" fill="url(#warm)" clip-path="url(#archClip)"/>
         <g clip-path="url(#archClip)" opacity=".7">
@@ -286,19 +287,19 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
         </g>
         <g clip-path="url(#archClip)">
           <g class="leaf l"><rect x="110" y="240" width="90.5" height="490" fill="url(#leaf)"/>
-            <path d="M120 470V440C120 400 150 380 190 358V470Z" fill="none" stroke="#8d6a1c" stroke-width="1.6"/>
-            <rect x="122" y="490" width="68" height="94" rx="4" fill="none" stroke="#8d6a1c" stroke-width="1.6"/>
-            <rect x="122" y="600" width="68" height="106" rx="4" fill="none" stroke="#8d6a1c" stroke-width="1.6"/>
-            <circle cx="156" cy="420" r="9" fill="none" stroke="#8d6a1c" stroke-width="1.4"/><circle cx="156" cy="420" r="3" fill="#fff0b0"/>
-            <circle cx="156" cy="537" r="8" fill="none" stroke="#8d6a1c" stroke-width="1.4"/><circle cx="156" cy="653" r="8" fill="none" stroke="#8d6a1c" stroke-width="1.4"/>
+            <path d="M120 470V440C120 400 150 380 190 358V470Z" fill="none" stroke="#4f3606" stroke-width="1.6"/>
+            <rect x="122" y="490" width="68" height="94" rx="4" fill="none" stroke="#4f3606" stroke-width="1.6"/>
+            <rect x="122" y="600" width="68" height="106" rx="4" fill="none" stroke="#4f3606" stroke-width="1.6"/>
+            <circle cx="156" cy="420" r="9" fill="none" stroke="#4f3606" stroke-width="1.4"/><circle cx="156" cy="420" r="3" fill="#fff0b0"/>
+            <circle cx="156" cy="537" r="8" fill="none" stroke="#4f3606" stroke-width="1.4"/><circle cx="156" cy="653" r="8" fill="none" stroke="#4f3606" stroke-width="1.4"/>
             <circle cx="190" cy="560" r="4.5" fill="#fff0b0"/>
           </g>
           <g class="leaf r"><rect x="199.5" y="240" width="90.5" height="490" fill="url(#leaf)"/>
-            <path d="M280 470V440C280 400 250 380 210 358V470Z" fill="none" stroke="#8d6a1c" stroke-width="1.6"/>
-            <rect x="210" y="490" width="68" height="94" rx="4" fill="none" stroke="#8d6a1c" stroke-width="1.6"/>
-            <rect x="210" y="600" width="68" height="106" rx="4" fill="none" stroke="#8d6a1c" stroke-width="1.6"/>
-            <circle cx="244" cy="420" r="9" fill="none" stroke="#8d6a1c" stroke-width="1.4"/><circle cx="244" cy="420" r="3" fill="#fff0b0"/>
-            <circle cx="244" cy="537" r="8" fill="none" stroke="#8d6a1c" stroke-width="1.4"/><circle cx="244" cy="653" r="8" fill="none" stroke="#8d6a1c" stroke-width="1.4"/>
+            <path d="M280 470V440C280 400 250 380 210 358V470Z" fill="none" stroke="#4f3606" stroke-width="1.6"/>
+            <rect x="210" y="490" width="68" height="94" rx="4" fill="none" stroke="#4f3606" stroke-width="1.6"/>
+            <rect x="210" y="600" width="68" height="106" rx="4" fill="none" stroke="#4f3606" stroke-width="1.6"/>
+            <circle cx="244" cy="420" r="9" fill="none" stroke="#4f3606" stroke-width="1.4"/><circle cx="244" cy="420" r="3" fill="#fff0b0"/>
+            <circle cx="244" cy="537" r="8" fill="none" stroke="#4f3606" stroke-width="1.4"/><circle cx="244" cy="653" r="8" fill="none" stroke="#4f3606" stroke-width="1.4"/>
             <circle cx="210" cy="560" r="4.5" fill="#fff0b0"/>
           </g>
         </g>
@@ -478,14 +479,14 @@ $("mapBtn").href="https://www.google.com/maps/search/?api=1&query="+encodeURICom
 })();
 
 /* ---------- procedural art ---------- */
-var FL=["#ffffff","#fffaf0","#fdf1d4","#f5e2ad","#ffffff","#efd68f","#fff6e2"];
-var LEAF=["#9db88a","#b3c9a0","#86a876"];
-var EDGE="rgba(184,137,42,.5)";
+var FL=["#ffffff","#fffaf0","#fbe9bd","#ecc96a","#ffffff","#e0b650","#fff3d6","#c9973a"];
+var LEAF=["#6f9a68","#85ae7a","#5c8a58"];
+var EDGE="rgba(140,98,18,.7)";
 function cluster(g,cx,by,h,w,rand,n){
   for(var i=0;i<n;i++){
     var y=by-rand()*h, edge=Math.sin(Math.min(1,(by-y)/h)*Math.PI*.9+.1);
     var x=cx+(rand()-.5)*w*(.55+.45*edge);
-    var r=w*(.1+rand()*.17), leaf=rand()<.14;
+    var r=w*(.1+rand()*.17), leaf=rand()<.2;
     var c=el("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:r.toFixed(1),fill:(leaf?LEAF[(rand()*3)|0]:FL[(rand()*FL.length)|0])},g);
     if(!leaf){c.setAttribute("stroke",EDGE);c.setAttribute("stroke-width",".7")}
   }
